@@ -1,0 +1,40 @@
+version: "3.7"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=ep-shy-wave-addckyv0-pooler.c-2.us-east-1.aws.neon.tech
+      - DB_PORT=5432
+      - DB_USER=neondb_owner
+      - DB_PASS=npg_AuN87PqgyCRB
+      - DB_NAME=neondb
+
+      - USER_SERVICE_URL=http://localhost:4000/users
+      - REDIS_ADDRESS=redis-10166.c323.us-east-1-2.ec2.redns.redis-cloud.com:10166
+      - REDIS_PASSWORD=YUDWWMPA7YUdWUxskx7qnlvF3eNmqb0g
+      - ELASTIC_CloudID=10f5c58d64ba416bb01cfba4334599ae:dXMtY2VudHJhbDEuZ2NwLmNsb3VkLmVzLmlvOjQ0MyQ5YzAzNTY4ZjU5MTU0YmNmYjZlYWM1MTQ2OGQ4NjFiZCQ1YjBkM2QwNzdkZDg0NDNmOTYyNWE4MjAzODEyMzFiMQ==
+      - ELASTIC_ApiKey=VDd1OFdKa0J5YVpNaEo1ZTBPTVY6Q2w2cU95UmZVVDI5SWhPcWRFNlVaQQ==
+
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=blog_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
